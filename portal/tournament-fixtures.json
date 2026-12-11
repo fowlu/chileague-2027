@@ -1,0 +1,514 @@
+[
+  [
+    1,
+    "08:15–08:55",
+    "SMP Girls",
+    "A1",
+    "A2",
+    "Group play"
+  ],
+  [
+    1,
+    "08:55–09:35",
+    "SMP Boys",
+    "A1",
+    "A2",
+    "Group play"
+  ],
+  [
+    1,
+    "09:35–10:15",
+    "SMA Girls",
+    "A1",
+    "A2",
+    "Group play"
+  ],
+  [
+    1,
+    "10:15–10:55",
+    "SMA Boys",
+    "A1",
+    "A2",
+    "Group play"
+  ],
+  [
+    1,
+    "10:55–11:35",
+    "SMP Girls",
+    "Group B opponent",
+    "B2",
+    "Group play"
+  ],
+  [
+    1,
+    "11:35–12:15",
+    "SMP Boys",
+    "Group B opponent",
+    "B2",
+    "Group play"
+  ],
+  [
+    1,
+    "12:15–12:55",
+    "SMA Girls",
+    "Group B opponent",
+    "B2",
+    "Group play"
+  ],
+  [
+    1,
+    "12:55–13:35",
+    "SMA Boys",
+    "Group B opponent",
+    "B2",
+    "Group play"
+  ],
+  [
+    1,
+    "13:35–14:15",
+    "SMP Girls",
+    "A3",
+    "A4",
+    "Group play"
+  ],
+  [
+    1,
+    "14:15–14:55",
+    "SMP Boys",
+    "A3",
+    "A4",
+    "Group play"
+  ],
+  [
+    1,
+    "14:55–15:35",
+    "SMA Girls",
+    "A3",
+    "A4",
+    "Group play"
+  ],
+  [
+    1,
+    "15:35–16:15",
+    "SMA Boys",
+    "A3",
+    "A4",
+    "Group play"
+  ],
+  [
+    2,
+    "08:15–08:55",
+    "SMP Girls",
+    "B3",
+    "B4",
+    "Group play"
+  ],
+  [
+    2,
+    "08:55–09:35",
+    "SMP Boys",
+    "B3",
+    "B4",
+    "Group play"
+  ],
+  [
+    2,
+    "09:35–10:15",
+    "SMA Girls",
+    "B3",
+    "B4",
+    "Group play"
+  ],
+  [
+    2,
+    "10:15–10:55",
+    "SMA Boys",
+    "B3",
+    "B4",
+    "Group play"
+  ],
+  [
+    2,
+    "10:55–11:35",
+    "SMP Girls",
+    "A3",
+    "A1",
+    "Group play"
+  ],
+  [
+    2,
+    "11:35–12:15",
+    "SMP Boys",
+    "A3",
+    "A1",
+    "Group play"
+  ],
+  [
+    2,
+    "12:15–12:55",
+    "SMA Girls",
+    "A3",
+    "A1",
+    "Group play"
+  ],
+  [
+    2,
+    "12:55–13:35",
+    "SMA Boys",
+    "A3",
+    "A1",
+    "Group play"
+  ],
+  [
+    2,
+    "13:35–14:15",
+    "SMP Girls",
+    "A2",
+    "A4",
+    "Group play"
+  ],
+  [
+    2,
+    "14:15–14:55",
+    "SMP Boys",
+    "A2",
+    "A4",
+    "Group play"
+  ],
+  [
+    2,
+    "14:55–15:35",
+    "SMA Girls",
+    "A2",
+    "A4",
+    "Group play"
+  ],
+  [
+    2,
+    "15:35–16:15",
+    "SMA Boys",
+    "A2",
+    "A4",
+    "Group play"
+  ],
+  [
+    3,
+    "08:15–08:55",
+    "SMP Girls",
+    "B3",
+    "B1",
+    "Group play"
+  ],
+  [
+    3,
+    "08:55–09:35",
+    "SMP Boys",
+    "B3",
+    "B1",
+    "Group play"
+  ],
+  [
+    3,
+    "09:35–10:15",
+    "SMA Girls",
+    "B3",
+    "B1",
+    "Group play"
+  ],
+  [
+    3,
+    "10:15–10:55",
+    "SMA Boys",
+    "B3",
+    "B1",
+    "Group play"
+  ],
+  [
+    3,
+    "10:55–11:35",
+    "SMP Girls",
+    "A1",
+    "A4",
+    "Group play"
+  ],
+  [
+    3,
+    "11:35–12:15",
+    "SMP Boys",
+    "A1",
+    "A4",
+    "Group play"
+  ],
+  [
+    3,
+    "12:15–12:55",
+    "SMA Girls",
+    "A1",
+    "A4",
+    "Group play"
+  ],
+  [
+    3,
+    "12:55–13:35",
+    "SMA Boys",
+    "A1",
+    "A4",
+    "Group play"
+  ],
+  [
+    3,
+    "13:35–14:15",
+    "SMP Girls",
+    "B2",
+    "B4",
+    "Group play"
+  ],
+  [
+    3,
+    "14:15–14:55",
+    "SMP Boys",
+    "B2",
+    "B4",
+    "Group play"
+  ],
+  [
+    3,
+    "14:55–15:35",
+    "SMA Girls",
+    "B2",
+    "B4",
+    "Group play"
+  ],
+  [
+    3,
+    "15:35–16:15",
+    "SMA Boys",
+    "B2",
+    "B4",
+    "Group play"
+  ],
+  [
+    4,
+    "08:15–08:55",
+    "SMP Girls",
+    "A2",
+    "A3",
+    "Group play"
+  ],
+  [
+    4,
+    "08:55–09:35",
+    "SMP Boys",
+    "A2",
+    "A3",
+    "Group play"
+  ],
+  [
+    4,
+    "09:35–10:15",
+    "SMA Girls",
+    "A2",
+    "A3",
+    "Group play"
+  ],
+  [
+    4,
+    "10:15–10:55",
+    "SMA Boys",
+    "A2",
+    "A3",
+    "Group play"
+  ],
+  [
+    4,
+    "10:55–11:35",
+    "SMP Girls",
+    "B4",
+    "B1",
+    "Group play"
+  ],
+  [
+    4,
+    "11:35–12:15",
+    "SMP Boys",
+    "B4",
+    "B1",
+    "Group play"
+  ],
+  [
+    4,
+    "12:15–12:55",
+    "SMA Girls",
+    "B4",
+    "B1",
+    "Group play"
+  ],
+  [
+    4,
+    "12:55–13:35",
+    "SMA Boys",
+    "B4",
+    "B1",
+    "Group play"
+  ],
+  [
+    4,
+    "13:35–14:15",
+    "SMP Girls",
+    "B3",
+    "B2",
+    "Group play"
+  ],
+  [
+    4,
+    "14:15–14:55",
+    "SMP Boys",
+    "B3",
+    "B2",
+    "Group play"
+  ],
+  [
+    4,
+    "14:55–15:35",
+    "SMA Girls",
+    "B3",
+    "B2",
+    "Group play"
+  ],
+  [
+    4,
+    "15:35–16:15",
+    "SMA Boys",
+    "B3",
+    "B2",
+    "Group play"
+  ],
+  [
+    5,
+    "08:15–08:55",
+    "SMP Girls",
+    "Group A winner",
+    "Group B runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "08:55–09:35",
+    "SMP Boys",
+    "Group A winner",
+    "Group B runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "09:35–10:15",
+    "SMA Girls",
+    "Group A winner",
+    "Group B runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "10:15–10:55",
+    "SMA Boys",
+    "Group A winner",
+    "Group B runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "10:55–11:35",
+    "SMP Girls",
+    "Group B winner",
+    "Group A runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "11:35–12:15",
+    "SMP Boys",
+    "Group B winner",
+    "Group A runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "12:15–12:55",
+    "SMA Girls",
+    "Group B winner",
+    "Group A runner-up",
+    "Semifinal"
+  ],
+  [
+    5,
+    "12:55–13:35",
+    "SMA Boys",
+    "Group B winner",
+    "Group A runner-up",
+    "Semifinal"
+  ],
+  [
+    6,
+    "08:15–08:55",
+    "SMP Girls",
+    "Loser SEM-1",
+    "Loser SEM-5",
+    "Third place"
+  ],
+  [
+    6,
+    "08:55–09:35",
+    "SMP Boys",
+    "Loser SEM-2",
+    "Loser SEM-6",
+    "Third place"
+  ],
+  [
+    6,
+    "09:35–10:15",
+    "SMA Girls",
+    "Loser SEM-3",
+    "Loser SEM-7",
+    "Third place"
+  ],
+  [
+    6,
+    "10:15–10:55",
+    "SMA Boys",
+    "Loser SEM-4",
+    "Loser SEM-8",
+    "Third place"
+  ],
+  [
+    6,
+    "10:55–11:35",
+    "SMP Girls",
+    "Winner SEM-1",
+    "Winner SEM-5",
+    "Final"
+  ],
+  [
+    6,
+    "11:35–12:15",
+    "SMP Boys",
+    "Winner SEM-2",
+    "Winner SEM-6",
+    "Final"
+  ],
+  [
+    6,
+    "12:15–12:55",
+    "SMA Girls",
+    "Winner SEM-3",
+    "Winner SEM-7",
+    "Final"
+  ],
+  [
+    6,
+    "12:55–13:35",
+    "SMA Boys",
+    "Winner SEM-4",
+    "Winner SEM-8",
+    "Final"
+  ]
+]

@@ -1,0 +1,5 @@
+{
+  "database_binding": "DB",
+  "object_storage_binding": "BUCKET",
+  "migrations_directory": "drizzle"
+}

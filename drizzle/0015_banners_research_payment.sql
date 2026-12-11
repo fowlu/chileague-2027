@@ -1,0 +1,8 @@
+-- Preserve other branch data while installing the organizer's selected banners and payment instructions.
+UPDATE event_site SET content=json_set(content,'$.branches',json((SELECT json_group_array(CASE json_extract(value,'$.id')
+WHEN 'arm-wrestling' THEN json_set(value,'$.banner','chileague-arm-wrestling-banner-2027-v2.png')
+WHEN 'dance' THEN json_set(value,'$.banner','chileague-dance-banner-2027-v2.png')
+WHEN 'spark' THEN json_set(value,'$.banner','chileague-spark-banner-2027-v2.png')
+WHEN 'research' THEN json_set(value,'$.banner','chileague-research-banner-2027-v2.png','$.participantNotes',CASE WHEN instr(COALESCE(json_extract(value,'$.participantNotes'),''),'800148889100')>0 THEN json_extract(value,'$.participantNotes') ELSE trim(COALESCE(json_extract(value,'$.participantNotes'),'') || char(10) || 'Research payment: transfer exactly Rp200.067 per entry (Rp200.000 fee + Rp67 identification code) to CIMB Niaga, account 800148889100, account holder Pendidikan Kristen Buah Hati. Transfer reference (Berita): research_(title)_school. Replace (title) with the research title and school with the school name.') END)
+ELSE json(value) END) FROM json_each(content,'$.branches')))),revision=revision+1,updated=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+WHERE id=1 AND EXISTS(SELECT 1 FROM json_each(content,'$.branches') WHERE (json_extract(value,'$.id') IN ('arm-wrestling','dance','spark','research') AND COALESCE(json_extract(value,'$.banner'),'') != 'chileague-' || json_extract(value,'$.id') || '-banner-2027-v2.png') OR (json_extract(value,'$.id')='research' AND instr(COALESCE(json_extract(value,'$.participantNotes'),''),'800148889100')=0));

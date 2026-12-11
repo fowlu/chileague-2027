@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08162c">
+  <meta name="description" content="CHiLeague 2027 fixtures, live coverage, and leaderboards at Cita Hati East Campus.">
+  <title>Tournaments · CHiLeague 2027</title>
+  <link rel="icon" href="/assets/event-logo.png" type="image/png">
+  <link rel="stylesheet" href="/event.css">
+  <link rel="stylesheet" href="/event-design.css">
+  <link rel="stylesheet" href="/api/event/tournaments.css">
+  <link rel="stylesheet" href="/api/community/style.css">
+  <link rel="stylesheet" href="/api/event/event-bot.css">
+  <script src="/api/event/tournaments.js" type="module"></script>
+  <script src="/api/event/event-bot.js" type="module"></script>
+<script src="/swiss-ui.js" type="module"></script><link rel="stylesheet" href="/design-system.css">
+<script type="module" src="/site-navigation.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tournament-main">Skip to content</a>
+  <header class="site-head">
+    <div class="head-inner">
+      <a href="/#home" class="brand" aria-label="CHiLeague 2027 home"><img src="/assets/event-logo.png" alt="" width="104" height="44"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/#home" data-page="home">Home</a>
+        <a href="/#competitions" data-page="competitions">Competitions</a>
+        <a href="/api/event/tournaments" data-page="tournaments">Tournaments</a>
+        <a href="/api/community" data-page="community">Teams &amp; members</a>
+        <a href="/#news" data-page="news">News &amp; announcements</a>
+        <a href="/#about-us" data-page="about">About Us</a>
+        <a href="/#staff" id="event-organizer-link" class="staff-link" data-page="staff" hidden>Organizer dashboard</a>
+      </nav>
+      <div class="head-actions"><a href="/#account" id="event-account-link" class="staff-link account-link" data-page="account">Sign in</a></div>
+    </div>
+  </header>
+  <main id="tournament-main" class="content event-view tournament-main">
+    <header class="tournament-hero">
+      <div>
+        <p class="eyebrow">CHiLeague 2027 · Cita Hati East Campus</p>
+        <h1>Tournaments</h1>
+        <p>Find match times, follow the knockout rounds, and view official results.</p>
+      </div>
+    </header>
+    <nav class="tournament-nav" aria-label="Tournament pages">
+      <a href="#start">Start here</a>
+      <a href="#chess">Chess · Swiss rounds</a>
+      <a href="#fixtures" aria-current="true">Basketball schedule</a>
+      <a href="#bracket">Knockout brackets</a>
+      <a href="#team-draws">Published team draws</a>
+      <a href="#live">Live</a>
+      <a href="#statistics">Statistics</a>
+    </nav>
+<section id="start" class="tournament-panel tournament-start"><p class="eyebrow">Choose what you want to follow</p><h2>Your tournament centre</h2><p>Select a view below. Each screen includes its own competition or division controls.</p><div class="tournament-choice-grid"><a href="#fixtures" class="tournament-choice"><span class="choice-number">01</span><h3>Basketball schedule</h3><p>Find match times by day and division.</p><strong>View schedule →</strong></a><a href="#bracket" class="tournament-choice"><span class="choice-number">02</span><h3>Knockout brackets</h3><p>Explore Basketball, Futsal and Esports rounds.</p><strong>Choose a bracket →</strong></a><a href="#chess" class="tournament-choice"><span class="choice-number">03</span><h3>Chess · Swiss rounds</h3><p>Follow pairings, round results and points.</p><strong>View Chess rounds →</strong></a><a href="#team-draws" class="tournament-choice"><span class="choice-number">04</span><h3>Published team draws</h3><p>Follow verified teams and their match results.</p><strong>Find a team draw →</strong></a><a href="#statistics" class="tournament-choice"><span class="choice-number">05</span><h3>Results & statistics</h3><p>Browse published rankings and team statistics.</p><strong>View results →</strong></a><a href="#live" class="tournament-choice"><span class="choice-number">06</span><h3>Live coverage</h3><p>Check the status of event broadcasts.</p><strong>View live coverage →</strong></a></div></section><p id="tournament-context" class="tournament-context" role="status"></p>
+    <section id="fixtures" class="panel tournament-panel" aria-labelledby="fixtures-title">
+      <div class="section-head">
+        <div><h2 id="fixtures-title">Basketball fixtures</h2><p class="intro">23–29 January 2027 · WIB</p></div>
+        <a class="button outline" href="/downloads/competition/CHiLeague_2027_Basketball_Match_Schedule.pdf" download>Schedule PDF ↓</a>
+      </div>
+      <div class="tournament-filters">
+        <label>Match day <select id="fixture-day"></select></label>
+        <label>Division <select id="fixture-division"></select></label>
+      </div>
+      <p id="fixture-status" class="table-status" role="status">Loading fixtures…</p>
+      <div class="table-scroll" tabindex="0" aria-label="Basketball fixtures">
+        <table class="tournament-table">
+          <thead><tr><th scope="col">Time</th><th scope="col">Division</th><th scope="col">Matchup</th><th scope="col">Stage</th></tr></thead>
+          <tbody id="fixture-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="bracket" class="panel tournament-panel" hidden aria-labelledby="bracket-title">
+      <div class="section-head">
+        <div><h2 id="bracket-title">Tournament brackets</h2><p class="intro">Explore each competition’s progression through the rounds.</p></div>
+      </div>
+      <div class="tournament-filters">
+        <label>Competition <select id="bracket-competition"><option value="basketball">Basketball</option><option value="futsal">Futsal</option><option value="esports">Esports</option></select></label>
+        <label id="basketball-division-label">Division <select id="bracket-division"></select></label>
+      </div>
+      <p class="bracket-guide">Choose a competition and division above. For interactive Futsal and Esports brackets, select a match to inspect its details; scroll sideways to follow later rounds.</p><div class="bracket" id="bracket-rounds"></div>
+      <p id="bracket-status" class="table-status" role="status">Loading bracket…</p>
+      <section id="esports-bracket" hidden aria-label="Interactive Esports brackets"></section>
+      <section id="futsal-bracket" hidden aria-label="Interactive Futsal elimination brackets"></section>
+      <p id="esports-source" class="table-status" hidden>Proposed bracket structure · SMP and SMA · Design by BuiBui. Team assignments and results have not been published.</p>
+    </section>
+    <section id="team-draws" class="panel tournament-panel" hidden aria-labelledby="team-draw-title">
+      <div class="section-head"><div><h2 id="team-draw-title">Follow the teams</h2><p class="intro">Official draws connected to verified team entries.</p></div><button id="team-draw-refresh" class="button outline">Refresh results</button></div>
+      <div class="tournament-filters"><label>Competition and division<select id="team-draw-select"></select></label></div>
+      <p id="team-draw-status" class="table-status" role="status"></p><div id="team-draw-container"></div>
+      <details id="team-draw-editor" class="panel" hidden></details>
+    </section>
+    <section id="chess" class="panel tournament-panel" hidden><h2>Chess · Swiss rounds</h2><p>Follow round pairings, results, and points. Players remain in the tournament across rounds. Tied points remain tied until the organizer publishes the official tie-break policy.</p><div id="chess-app"></div></section>
+    <section id="live" class="panel tournament-panel" hidden aria-labelledby="live-title">
+      <h2 id="live-title">Live coverage</h2><p>A livestream has not been announced yet. Please check back for official coverage.</p>
+    </section>
+    <section id="statistics" class="panel tournament-panel" hidden aria-labelledby="statistics-title">
+      <h2>Team match statistics</h2><p id="team-stat-scope" class="table-status"></p><p class="community-note">Played, won, and lost totals are calculated from published match results. Byes do not count as played matches. <a href="#team-draws">Choose a competition in Published team draws →</a></p><div id="team-match-statistics"></div>
+      <div class="section-head"><h2 id="statistics-title">Results and leaderboards</h2>
+      </div>
+      <div class="tournament-filters">
+        <label>Competition <select id="result-branch"></select></label>
+        <label>Division <select id="result-division"></select></label>
+      </div>
+      <p id="result-status" class="table-status" role="status">Loading results…</p>
+      <div class="table-scroll" tabindex="0" aria-label="Competition leaderboard" id="result-table" hidden>
+        <table class="tournament-table">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Participant / team</th><th scope="col">Division</th><th scope="col">Result</th></tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+      </div>
+      <details id="result-editor" class="panel" hidden>
+        <summary>Manage leaderboard</summary>
+        <form id="result-form" class="fields">
+          <label>Competition <select name="branch" required></select></label>
+          <div class="two-fields">
+            <label>Division <input name="division" maxlength="90" required placeholder="e.g. SMA Girls"></label>
+            <label>Rank <input name="rank" type="number" min="1" max="1000" step="1" required></label>
+          </div>
+          <label>Application reference <input name="entry" maxlength="80"></label>
+          <label>Public name <input name="name" maxlength="150" autocomplete="off"></label>
+          <label>Result <input name="result" maxlength="100" placeholder="e.g. 3 wins or 85 points"></label>
+          <div class="actions"><button class="button gold" name="action" value="publish">Publish result</button><button class="button outline" name="action" value="remove">Remove result at this rank</button></div>
+          <p id="editor-status" class="status" role="status"></p>
+        </form>
+      </details>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><div><strong>CHiLeague 2027</strong><br>Cita Hati Christian School · East Campus</div>
+  <div><a href="https://wa.me/6282231103639" target="_blank" rel="noopener">Enquiries · Sidney Loo · +62 822 3110 3639</a><br><a href="https://wa.me/6285236044789" target="_blank" rel="noopener">Bugs · Nicholas Chandra · +62 852 3604 4789</a></div>
+  <div><a href="/#about-us">About Us &amp; directions</a><br>Programmed by Nicholas Chandra</div></div></footer>
+</body>
+</html>

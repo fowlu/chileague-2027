@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS organizer_access (email TEXT PRIMARY KEY COLLATE NOCASE, granted_by TEXT NOT NULL, created TEXT NOT NULL);

@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';import {readFile,readdir} from 'node:fs/promises';import worker from '../dist/server/index.js';
+const db=new DatabaseSync(':memory:');for(const f of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec(await readFile('drizzle/'+f,'utf8'));
+const files=new Map(),env={ADMIN_EMAIL:'owner@test.invalid',LOCAL_EVENT_HUB:true,BUCKET:{async put(k,b){files.set(k,b)},async get(k){return files.has(k)?{body:files.get(k)}:null},async delete(k){files.delete(k)}},DB:{prepare(sql){const stmt=db.prepare(sql);let values=[];return{bind(...v){values=v;return this},async first(){return stmt.get(...values)},async all(){return{results:stmt.all(...values)}},async run(){return{meta:{changes:stmt.run(...values).changes}}}}}}};
+async function call(path,email='',method='GET',body){const headers={Origin:'https://test.invalid'};if(email)Object.assign(headers,{'oai-authenticated-user-id':email,'oai-authenticated-user-email':email});if(body&&!(body instanceof FormData))headers['Content-Type']='application/json';return worker.fetch(new Request('https://test.invalid'+path,{method,headers,body:body instanceof FormData?body:body?JSON.stringify(body):undefined}),env)}
+
+const owner='owner@test.invalid',op='badminton@test.invalid',other='chess@test.invalid',news='news@test.invalid';
+for(const [branch,email]of [['badminton',op],['chess',other],['announcements',news]])assert.equal((await call('/api/event/operators',owner,'POST',{action:'grant',branch,email})).status,200);
+const initial=await(await call('/api/event/branch-editor?branch=badminton',op)).json();
+const next={...initial.branch,description:'A revised public description.',contentLayout:'split',tabs:[{title:'Player photos',body:'Official player guidance.',image:'https://example.com/photo.jpg',caption:'Court'}]};
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:initial.revision,branch:next})).status,200);
+const saved=await(await call('/api/event/branch-editor?branch=badminton',op)).json();assert.equal(saved.branch.tabs[0].title,'Player photos');assert.equal(saved.branch.contentLayout,'split');
+const update=(await(await call('/api/event/news')).json()).posts.find(p=>p.title==='Badminton information updated');assert.match(update.body,/Description/);assert.match(update.body,/Tab photos/);assert.match(update.body,/Page layout/);assert.equal(update.kind,'update');
+assert.equal((await call('/api/event/branch-editor?branch=chess',op,'PUT',{revision:saved.revision,branch:next})).status,403);
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:saved.revision,branch:{...next,tabs:[{title:'Bad',image:'javascript:alert(1)'}]}})).status,400);
+const fd=new FormData();fd.set('branch','badminton');fd.set('public','yes');fd.set('file',new File([await readFile('portal/assets/event-logo.png')],'photo.png',{type:'image/png'}));
+const photo=await(await call('/api/event/news-upload',op,'POST',fd)).json();assert.ok(photo.id);
+const body={title:'Badminton players',body:'Meet at the court.',branch:'badminton',kind:'announcement',published:false,attachments:[{id:photo.id,caption:'Event identity'}]};
+const response=await call('/api/event/news-manage?branch=badminton',op,'PUT',body);assert.equal(response.status,200);const id=(await response.json()).id;
+assert.equal((await call(photo.url,op)).status,200);assert.equal((await call(photo.url,other)).status,404);assert.equal((await call(photo.url)).status,404);
+assert.equal((await call('/api/event/news-manage?branch=badminton',other)).status,403);assert.equal((await call('/api/event/news-manage?branch=badminton',news)).status,403);
+assert.equal((await call('/api/event/news-manage',op,'PUT',{...body,branch:''})).status,403);
+assert.equal((await call('/api/event/news-manage?branch=chess',other,'PUT',{...body,id,branch:'chess',revision:1})).status,403);
+assert.equal((await call('/api/event/news-manage?branch=badminton',op,'PUT',{...body,id,revision:1,published:true})).status,200);assert.equal((await call(photo.url)).status,200);
+assert.ok(!(await(await call('/api/event/news-manage',owner)).json()).posts.some(p=>p.id===id));
+console.log('PASS custom tabs/layout validation; field-specific automatic updates; branch announcement isolation; cross-branch write denial; and draft photo privacy.');
+
+const imageData=new FormData();imageData.set('branch','badminton');imageData.set('public','yes');imageData.set('file',new File([await readFile('portal/assets/event-logo.png')],'background.png',{type:'image/png'}));
+assert.equal((await call('/api/event/upload',other,'POST',imageData)).status,403);
+const imageResponse=await call('/api/event/upload',op,'POST',imageData);assert.equal(imageResponse.status,200);const imageFile=await imageResponse.json();const imagePath=new URL(imageFile.url).pathname;
+assert.equal((await call(imagePath)).headers.get('content-type'),'image/png');assert.match((await call(imagePath)).headers.get('content-disposition'),/^inline/);
+let current=await(await call('/api/event/branch-editor?branch=badminton',op)).json();
+const mediaBranch={...current.branch,backgroundImage:imagePath,headerImage:imagePath,overviewImage:imagePath,backgroundMode:'cover'};
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:current.revision,branch:mediaBranch})).status,200);
+current=await(await call('/api/event/branch-editor?branch=badminton',op)).json();assert.equal(current.branch.backgroundImage,imagePath);assert.equal(current.branch.headerImage,imagePath);assert.equal(current.branch.backgroundMode,'cover');
+const publicPost=(await(await call('/api/event/news')).json()).posts.find(p=>p.body.includes('Page wallpaper'));assert.ok(publicPost);assert.match(publicPost.body,/Header image/);assert.match(publicPost.body,/Overview photo/);
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:current.revision,branch:{...current.branch,backgroundImage:'javascript:alert(1)'}})).status,400);
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:current.revision,branch:{...current.branch,backgroundImage:'/api/event/files/../secret'}})).status,400);
+assert.equal((await call('/api/event/branch-editor?branch=badminton',op,'PUT',{revision:current.revision,branch:{...current.branch,backgroundImage:'',headerImage:'',overviewImage:''}})).status,200);
+assert.equal((await(await call('/api/event/branch-editor?branch=badminton',op)).json()).branch.backgroundImage,'');
+console.log('PASS branch image upload permissions, inline image serving, public media settings, automatic change notices, invalid URL rejection and wallpaper removal.');

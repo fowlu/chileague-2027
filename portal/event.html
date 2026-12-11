@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08162c">
+  <meta name="description" content="The CHiLeague 2027 event guide from Cita Hati Christian School East Campus. Find competition branches, rules, schedules and registration links.">
+  <title>CHiLeague 2027 · Cita Hati East Campus</title>
+  <link rel="icon" href="/assets/event-logo.png" type="image/png">
+  <script src="/event-legacy.js"></script>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/event.css">
+  <link rel="stylesheet" href="/event-design.css">
+  <link rel="stylesheet" href="/api/event/event-bot.css">
+  <script src="/vendor/leaflet.js" defer></script>
+  <script src="/map.js" defer></script>
+  <script src="/event-app.js" type="module"></script>
+  <script src="/editorial-ui.js" type="module"></script>
+  <script src="/api/event/event-bot.js" type="module"></script>
+<link rel="stylesheet" href="/timetable.css">
+<link rel="stylesheet" href="/design-system.css">
+<script type="module" src="/site-navigation.js"></script>
+<link rel="stylesheet" href="/branch-experiences.css"></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="head-inner">
+      <a href="/#home" class="brand" aria-label="CHiLeague 2027 home"><img src="/assets/event-logo.png" alt="" width="104" height="44"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/#home" data-page="home">Home</a>
+        <a href="/#competitions" data-page="competitions">Competitions</a>
+        <a href="/api/event/tournaments" data-page="tournaments">Tournaments</a>
+        <a href="/api/community" data-page="community">Teams &amp; members</a>
+        <a href="/#news" data-page="news">News &amp; announcements</a>
+        <a href="/#about-us" data-page="about">About Us</a>
+        <a href="/#staff" id="event-organizer-link" class="staff-link" data-page="staff" hidden>Organizer dashboard</a>
+      </nav>
+      <div class="head-actions"><a href="/#account" id="event-account-link" class="staff-link account-link" data-page="account">Sign in</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="event-home">
+      <section class="hero home-hero" aria-labelledby="event-title">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Cita Hati Christian School · East Campus</p>
+            <h1 id="event-title">CHiLeague 2027</h1>
+            <p class="event-slogan"><span>Play with passion,</span><span>win with pride.</span></p>
+            <p class="hero-intro">Your talent. Your team. Your moment. Join Cita Hati’s interschool celebration of sport, creativity, and discovery in Surabaya.</p>
+            <p class="event-dates" id="event-dates">22–30 January 2027 · Planned event dates</p>
+            <div class="hero-actions">
+              <a class="button gold" href="#competitions">Explore competitions <span aria-hidden="true">↗</span></a>
+              <a class="button hero-secondary" href="/api/community">Build your team</a>
+            </div>
+          </div>
+          <section class="hero-stage school-carousel" aria-label="Cita Hati school photo gallery" aria-roledescription="carousel">
+            <div class="school-gallery-window"><div class="school-slide-track"><figure class="school-slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="false"><img src="/assets/school-sports.webp" alt="Cita Hati students practising basketball in the school hall" width="1000" height="1000" fetchpriority="high"><figcaption><span>Sport at Cita Hati</span><strong>Play with purpose</strong></figcaption></figure><figure class="school-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true"><img src="/assets/school-arts.jpg" alt="Cita Hati students performing a group dance on stage" width="1000" height="1000" decoding="async"><figcaption><span>Arts and performance</span><strong>Make your moment</strong></figcaption></figure><figure class="school-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true"><img src="/assets/research-experiment.webp" alt="Cita Hati students exploring robotic arms in a laboratory" width="1000" height="1000" decoding="async"><figcaption><span>Science and engineering</span><strong>Ideas in motion</strong></figcaption></figure><figure class="school-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true"><img src="/assets/senior-students.jpg" alt="Senior secondary students at Cita Hati Christian School" width="1000" height="1000" decoding="async"><figcaption><span>Cita Hati student life</span><strong>Grow together</strong></figcaption></figure></div></div>
+            <div class="school-gallery-controls"><div class="school-gallery-buttons"><button type="button" data-gallery-prev aria-label="Previous school photo">←</button><button type="button" data-gallery-play aria-label="Pause automatic slideshow">Pause</button><button type="button" data-gallery-next aria-label="Next school photo">→</button></div><div class="school-gallery-dots" aria-label="Choose a school photo"><button type="button" data-gallery-index="0" aria-label="Show school photo 1" aria-pressed="true"></button><button type="button" data-gallery-index="1" aria-label="Show school photo 2" aria-pressed="false"></button><button type="button" data-gallery-index="2" aria-label="Show school photo 3" aria-pressed="false"></button><button type="button" data-gallery-index="3" aria-label="Show school photo 4" aria-pressed="false"></button></div></div>
+            
+          </section>
+        </div>
+        <div class="hero-bottom"><p>Sports. Arts. Academics.</p><div><a href="#competitions"><strong id="home-branch-count">12</strong> competition branches</a><a href="#about-us">Hosted by Cita Hati <span aria-hidden="true">↗</span></a></div></div>
+      </section>
+      <div class="content home-content">
+
+        <section class="category-section" aria-labelledby="categories-title">
+          <div class="section-head">
+            <h2 id="categories-title">Explore the programme</h2>
+            <a class="text-link" href="#competitions">View all competitions ↗</a>
+          </div>
+          <div id="home-categories" class="category-grid"></div>
+        </section>
+        <section class="member-launch" aria-labelledby="member-launch-title">
+          <div><h2 id="member-launch-title">One account.<br>Your whole team.</h2><p>Bring your members together, register one confirmed roster, and follow your next stage.</p></div>
+          <div class="member-launch-grid"><a href="/api/community#me"><span>Member space</span><h3>Make it yours</h3><p>Your profile, photo, and personal visibility choices.</p></a><a href="/api/community#explore"><span>Team hub</span><h3>Find your squad</h3><p>Discover public teams, request to join, or invite your own members.</p></a><a href="/api/event/tournaments#team-draws"><span>Tournament centre</span><h3>Follow the action</h3><p>Verified teams, knockout progression, and published match statistics.</p></a></div>
+        </section>
+        <section class="home-intro" aria-labelledby="about-title">
+          <figure class="school-photo">
+            <img src="/assets/senior-students.jpg" alt="Senior secondary students at Cita Hati Christian School" loading="lazy">
+            <figcaption>Student life at Cita Hati</figcaption>
+          </figure>
+          <div>
+            
+            <h2 id="about-title">What is CHiLeague?</h2>
+            <p id="event-about-copy">CHiLeague brings the event’s competitions together in one guide. Each branch has its own entry process and requirements.</p>
+            <a class="text-link" href="#about-us">About Cita Hati East Campus ↗</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="event-directory" class="content event-view directory-window" hidden aria-labelledby="branches-title">
+      <header class="window-heading directory-heading section-photo-header">
+        <h1 id="branches-title">Competitions</h1><p class="section-photo-slogan">Bring your passion.<br><span>Find your moment.</span></p>
+        <p>Choose a branch to see its eligibility, schedule, and registration resources.</p>
+      </header>
+      <p id="announcement" class="announcement" hidden></p>
+      <div id="event-timetable"></div>
+      <div class="directory-toolbar">
+        <div id="categories" class="categories" aria-label="Filter branches"></div>
+        <label class="search-label"><span class="sr-only">Find a branch</span><input id="branch-search" type="search" placeholder="Find a branch"></label>
+      </div>
+      <p id="branch-results" class="branch-results" role="status"></p>
+      <div id="branches" class="branch-grid"></div>
+      
+      <p class="template-note"><a class="text-link" href="/assets/chileague-team-roster-2027.docx" download>Download the team roster template (DOCX)</a> Use it if your branch requests a team roster.</p>
+    </section>
+    <section id="event-about" class="content event-view about-window" hidden aria-labelledby="host-title">
+      <header class="window-heading about-heading section-photo-header">
+        <p class="eyebrow">About Us</p>
+        <h1 id="host-title">Cita Hati &amp; CHiLeague</h1><p class="section-photo-slogan">Character. Faith.<br><span>Wisdom in action.</span></p>
+        <p>An interschool competition rooted in Cita Hati’s vision for students to grow in character, faith, and wisdom.</p>
+        <nav class="about-jumps" aria-label="On this page">
+          <a href="#school-values">School values</a>
+          <a href="#competition-values">CHiLeague values</a>
+          <a href="#campus-map">Campus map</a>
+        </nav>
+      </header>
+      <section class="about-school" aria-labelledby="school-title">
+        <figure class="school-photo">
+          <img src="/assets/senior-students.jpg" alt="Students at Cita Hati Christian School" loading="lazy">
+          <figcaption>Student life at Cita Hati</figcaption>
+        </figure>
+        <div>
+          <h2 id="school-title">Cita Hati East Campus</h2>
+          <p>Cita Hati Christian School’s Pakuwon City campus serves junior and senior secondary students in Surabaya. At senior secondary level, the school offers the International Baccalaureate Diploma Programme and encourages students to connect what they learn with questions and responsibilities beyond the classroom.</p>
+          <p>The school’s Christian mission brings a biblical worldview into education and prepares students to use their learning to serve others. CHiLeague brings that approach into an interschool setting, where students can put their skills and judgment into practice.</p>
+          <a class="text-link" href="https://bchati.sch.id/citahati/cita-hati-sma-pakuwon-city-campus/" rel="noopener noreferrer" target="_blank">Official campus page ↗</a>
+        </div>
+      </section>
+      <section id="school-values" class="values-section school-values" aria-labelledby="values-title">
+        <div class="values-intro">
+          <p class="eyebrow">Cita Hati’s vision</p>
+          <h2 id="values-title">Generations of Character, Faith, and Wisdom</h2>
+          <a class="text-link" href="https://bchati.sch.id/citahati/" rel="noopener noreferrer" target="_blank">School vision, mission, and core values ↗</a>
+        </div>
+        <div class="values-grid">
+          <article>
+            <h3>Fear of the Lord</h3>
+            <p>Faith guides how students make decisions. Cita Hati encourages them to act honestly, take responsibility for their choices, and do what is right even when no one is watching.</p>
+          </article>
+          <article>
+            <h3>Being Excellence</h3>
+            <p>Cita Hati asks students to develop their talents through preparation, feedback, and practice. Setting high standards goes hand in hand with learning from mistakes.</p>
+          </article>
+          <article>
+            <h3>Loving Others</h3>
+            <p>Empathy takes the form of kindness, service, and care for the people around us. Students have opportunities to use what they learn to contribute to their communities.</p>
+          </article>
+        </div>
+      </section>
+      <section id="competition-values" class="values-section competition-values" aria-labelledby="competition-values-title">
+        <div class="values-intro">
+          <h2 id="competition-values-title">What CHiLeague values</h2>
+          <p>Students compete across sports and games, arts and performance, and academics. Each branch gives them a different way to practise the habits Cita Hati teaches.</p>
+        </div>
+        <div class="values-stories">
+          <article>
+            <figure class="school-photo">
+              <img src="/assets/school-sports.webp" alt="Students playing basketball at Cita Hati" loading="lazy">
+              <figcaption>Cita Hati student life</figcaption>
+            </figure>
+            <div><h3>Fair play and discipline</h3><p>In sports and games, prepare consistently, follow the rules, and treat opponents and officials with respect. The way a team responds to a close call or a loss shows its sportsmanship.</p></div>
+          </article>
+          <article>
+            <figure class="school-photo">
+              <img src="/assets/school-arts.jpg" alt="Students performing dance at Cita Hati" loading="lazy">
+              <figcaption>Cita Hati student life</figcaption>
+            </figure>
+            <div><h3>Creativity and collaboration</h3><p>In performance, bring an idea to life through rehearsal and attention to each person’s contribution. Across branches, share responsibility and learn from students at other schools.</p></div>
+          </article>
+          <article>
+            <figure class="school-photo">
+              <img src="/assets/research-investigation.jpg" alt="Students taking part in a Cita Hati learning activity" loading="lazy">
+              <figcaption>Cita Hati student life</figcaption>
+            </figure>
+            <div><h3>Curiosity and integrity</h3><p>In Research, ask a clear question, credit sources, protect participants, and explain what the evidence supports. At CHEMUN, listen to other perspectives and defend a position with reasons.</p></div>
+          </article>
+        </div>
+        <a class="text-link" href="#competitions">Explore the competition branches ↗</a>
+      </section>
+      <section id="campus-map" class="campus-section" aria-labelledby="map-title">
+        <div class="section-head"><h2 id="map-title">Visit the campus</h2></div>
+        <div class="map-layout">
+          <div class="campus-address">
+            <h3>Cita Hati Christian School East Campus</h3>
+            <address>Jl. Kejawan Putih Barat 28–30<br>Pakuwon City, Surabaya 60112</address>
+            <a class="button gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.2795703%2C112.8082153" rel="noopener noreferrer" target="_blank">Get directions ↗</a>
+            <a class="text-link" href="mailto:info@bchati.sch.id">info@bchati.sch.id</a>
+            <a class="text-link" href="https://wa.me/6281310007451" rel="noopener noreferrer" target="_blank">School WhatsApp · +62 813 1000 7451 ↗</a>
+          </div>
+          <div id="campus-map-holder" class="campus-map-holder"></div>
+        </div>
+      </section>
+    </section>
+    <section id="event-view" class="content event-view" hidden aria-live="polite"></section>
+  </main>
+  <footer>
+    <div class="footer-inner"><div><strong>CHiLeague 2027</strong><p class="footer-slogan">Play with passion, win with pride.</p>Cita Hati Christian School · East Campus</div>
+    <div><a href="https://wa.me/6282231103639" target="_blank" rel="noopener">CHiLeague enquiries · Sidney Loo · +62 822 3110 3639</a><br><a href="https://wa.me/6285236044789" target="_blank" rel="noopener">Bugs · Nicholas Chandra · +62 852 3604 4789</a><br><a href="https://linktr.ee/CHiLeague.sse" target="_blank" rel="noopener">Official registration hub</a> · <a href="https://www.instagram.com/chileague.sse" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="/#about-us">About Us & directions</a> <a href="/research/#privacy-notice">Research privacy notice</a><br>Programmed by Nicholas Chandra</div></div>
+  </footer>
+</body>
+</html>

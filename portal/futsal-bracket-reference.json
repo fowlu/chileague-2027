@@ -1,0 +1,42 @@
+{
+  "attachment": "FUTSAL C LEAGUE XLS, sent by Buibui 26 November 2026",
+  "cells": {
+    "RUNDOWN SD SMA": {
+      "K18": "JUARA GROUP A",
+      "M18": "RUNNER UP B",
+      "K19": "JUARA GROUP B",
+      "M19": "RUNNER UP A",
+      "K20": "JUARA GROUP C",
+      "M20": "RUNNER UP D",
+      "K21": "JUARA GROUP D",
+      "M21": "RUNNER UP C",
+      "K22": "LOSER P 25",
+      "M22": "LOSER P 26",
+      "K23": "LOSER 27",
+      "M23": "LOSER 28",
+      "K24": "JUMAT",
+      "K25": "WINNER P 25",
+      "M25": "WINNER P 26",
+      "K26": "WINNER P 27",
+      "M26": "WINNER P 28"
+    },
+    "RUNDOWN SMA": {
+      "K18": "JUARA GROUP A",
+      "M18": "RUNNER UP D",
+      "K19": "JUARA GROUP B",
+      "M19": "RUNNER UP B",
+      "K20": "JUARA GROUP C",
+      "M20": "RUNNER UP C",
+      "K21": "JUARA GROUP D",
+      "M21": "RUNNER UP A",
+      "K23": "PEMENANG P 25",
+      "M23": "PEMENANG P 26",
+      "K24": "PEMENANGP  27",
+      "M24": "PEMENANG 28",
+      "K30": "LOSER P 29",
+      "M30": "LOSER P 30",
+      "K31": "PEMENANG P 29",
+      "M31": "PEMENENANG P 30"
+    }
+  }
+}

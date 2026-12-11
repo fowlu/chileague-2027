@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';import {readFile,readdir} from 'node:fs/promises';import worker from '../dist/server/index.js';
+const db=new DatabaseSync(':memory:');for(const f of (await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())db.exec(await readFile('drizzle/'+f,'utf8'));
+const files=new Map(),env={ADMIN_EMAIL:'owner@test.invalid',LOCAL_EVENT_HUB:true,BUCKET:{async put(k,b){files.set(k,b)},async get(k){return files.has(k)?{body:files.get(k)}:null},async delete(k){files.delete(k)}},DB:{prepare(sql){const stmt=db.prepare(sql);let values=[];return{bind(...v){values=v;return this},async first(){return stmt.get(...values)},async all(){return{results:stmt.all(...values)}},async run(){return{meta:{changes:stmt.run(...values).changes}}}}}}};
+async function call(path,email='',method='GET',body){const headers={Origin:'https://test.invalid'};if(email)Object.assign(headers,{'oai-authenticated-user-id':email,'oai-authenticated-user-email':email});if(body&&!(body instanceof FormData))headers['Content-Type']='application/json';return worker.fetch(new Request('https://test.invalid'+path,{method,headers,body:body instanceof FormData?body:body?JSON.stringify(body):undefined}),env)}
+const owner='owner@test.invalid',admin='announcements@test.invalid',op='sport@test.invalid';
+for(const [branch,email]of [['announcements',admin],['badminton',op]])assert.equal((await call('/api/event/operators',owner,'POST',{action:'grant',branch,email})).status,200);
+const bytes=await readFile('portal/assets/event-logo.png');
+const upload=async(email,name='notice.png',content=bytes)=>{const form=new FormData();form.set('public','yes');form.set('file',new File([content],name,{type:'image/png'}));return call('/api/event/news-upload',email,'POST',form)};
+assert.equal((await upload('')).status,401);assert.equal((await upload(op)).status,403);assert.equal((await upload(admin,'wrong.png','<script>bad</script>')).status,400);
+const uploaded=await upload(admin);assert.equal(uploaded.status,200);const file=await uploaded.json();assert.equal((await call(file.url)).status,404);assert.equal((await call(file.url,admin)).status,200);
+const draft={title:'Welcome to CHiLeague',body:'Registration information\n\nPlease read your branch rules.',kind:'announcement',published:false,attachments:[{id:file.id,caption:'CHiLeague identity'}]};
+const response=await call('/api/event/news-manage',admin,'PUT',draft);assert.equal(response.status,200);const {id}=await response.json();
+assert.ok(!(await(await call('/api/event/news')).json()).posts.some(p=>p.id===id));assert.equal((await call(file.url)).status,404);
+const edit=(await(await call('/api/event/news-manage',admin)).json()).posts.find(p=>p.id===id);assert.equal(edit.attachments.length,1);assert.equal(edit.kind,'announcement');
+assert.equal((await call('/api/event/news-manage',op,'PUT',{...draft,id,revision:1,published:true})).status,403);
+assert.equal((await call('/api/event/news-manage',admin,'PUT',{...draft,id,revision:1,published:true})).status,200);
+let pub=(await(await call('/api/event/news')).json()).posts.find(p=>p.id===id);assert.equal(pub.attachments.length,1);assert.equal(pub.attachments[0].caption,'CHiLeague identity');assert.equal((await call(file.url)).status,200);assert.ok(!('author'in pub));
+assert.equal((await call('/api/event/news-manage',admin,'PUT',{...draft,id,revision:1,published:true,attachments:[]})).status,409);assert.equal((await call(file.url)).status,200);
+assert.equal((await call('/api/event/news-manage',admin,'PUT',{...draft,title:'Steal attached image',attachments:[{id:file.id,caption:''}]})).status,400);
+assert.equal((await call('/api/event/news-manage',admin,'PUT',{...draft,id,revision:2,published:false})).status,200);assert.equal((await call(file.url)).status,404);
+assert.equal((await call('/api/event/news-manage',admin,'PUT',{...draft,id,revision:3,published:true,attachments:[]})).status,200);assert.equal((await call(file.url)).status,404);
+const update=await call('/api/event/news-manage',admin,'PUT',{title:'New match time',body:'The organizer has changed a match time.',kind:'update',published:true,attachments:[]});assert.equal(update.status,200);const updateId=(await update.json()).id;assert.equal((await(await call('/api/event/news')).json()).posts.find(p=>p.id===updateId).kind,'update');
+const now=new Date().toISOString();db.prepare('INSERT INTO event_news VALUES(?,?,?,?,?,1,?,?,?)').run('automatic','Badminton timetable updated','The Badminton timetable has been updated. View the current dates and times on the competition page or the combined event timetable.','badminton',1,now,now,op);
+assert.equal((await(await call('/api/event/news')).json()).posts.find(p=>p.id==='automatic').kind,'update');
+console.log('PASS announcement/update separation; news-admin-only upload/edit; image signature checks; draft privacy; publication; withdrawal; removal; captions; optimistic conflicts; and prevention of attachment reuse across posts.');

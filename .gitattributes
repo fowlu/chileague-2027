@@ -1,0 +1,8 @@
+# Preserve the packaged bytes, including documents with byte-offset tables.
+* -text
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
